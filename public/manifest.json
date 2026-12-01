@@ -1,0 +1,10 @@
+{
+  "name": "ULTRON",
+  "short_name": "ULTRON",
+  "description": "Your personal voice AI assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "icons": []
+}
