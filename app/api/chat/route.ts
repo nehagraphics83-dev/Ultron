@@ -27,7 +27,24 @@ export async function POST(request: Request) {
       cache: 'no-store',
     });
     const data = await response.json();
-    if (!response.ok) return NextResponse.json({ error: data?.error?.message || 'Gemini request failed.' }, { status: response.status });
+    if (!response.ok) {
+      const providerMessage = data?.error?.message || 'Gemini request failed.';
+      const modelUnavailable = /no longer available|not found|not supported/i.test(providerMessage);
+      if (modelUnavailable) {
+        const fallbackResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }, contents, generationConfig: { temperature: 0.8, maxOutputTokens: 700 } }),
+          cache: 'no-store',
+        });
+        const fallbackData = await fallbackResponse.json();
+        if (fallbackResponse.ok) {
+          const fallbackReply = fallbackData?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || '').join('').trim();
+          if (fallbackReply) return NextResponse.json({ reply: fallbackReply });
+        }
+      }
+      return NextResponse.json({ error: providerMessage }, { status: response.status });
+    }
     const reply = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || '').join('').trim();
     if (!reply) return NextResponse.json({ error: 'ULTRON could not generate a reply. Try again.' }, { status: 502 });
     return NextResponse.json({ reply });
