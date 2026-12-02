@@ -1,13 +1,14 @@
 # ULTRON
 
-A personal AI assistant web app built with Next.js, TypeScript, and Tailwind-ready styling. The first version includes a responsive chat interface, browser speech input, ElevenLabs speech output (with device voice fallback), and an editable local memory page.
+A personal AI and ethical creator-growth assistant built with Next.js and TypeScript. It includes a voice-enabled chat, editable browser-local memory, a Creator Studio for original YouTube Shorts/Instagram Reels ideas, and optional public YouTube video research.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env.local` and add your API credentials:
-   - `GEMINI_API_KEY` from Google AI Studio.
-   - `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` if you want ElevenLabs speech. Browser speech output is used when ElevenLabs is not configured.
+2. Copy `.env.example` to `.env.local` and add keys as needed:
+   - `GEMINI_API_KEY` from Google AI Studio for chat and creator ideas.
+   - `YOUTUBE_API_KEY` for YouTube public video research (enable YouTube Data API v3 in Google Cloud).
+   - `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` for ElevenLabs speech (optional; browser voice fallback is used).
 3. Install dependencies and start the dev server:
 
    ```bash
@@ -17,14 +18,12 @@ A personal AI assistant web app built with Next.js, TypeScript, and Tailwind-rea
 
 4. Open http://localhost:3000.
 
-The chat works once `GEMINI_API_KEY` is configured. Without it, the app still loads and shows a setup hint when you send a message. API keys are read only by server routes and must never be prefixed with `NEXT_PUBLIC_` or committed.
+## Vercel deployment
 
-## Deploy to Vercel
+Add the environment variables under **Project Settings → Environment Variables**, then redeploy. Never expose API keys with a `NEXT_PUBLIC_` prefix or commit real keys. The YouTube search integration uses the server-side YouTube Data API v3 key and only searches public videos. Restrict the key to YouTube Data API v3 and appropriate server/IP restrictions where available.
 
-Import this repository into Vercel, add the same environment variables under **Project Settings → Environment Variables**, then deploy. Redeploy after changing environment variables. Google OAuth integrations are shown as coming soon and are not connected in this initial version; configure OAuth credentials and consent screens before enabling access to Google accounts.
+## Creator Studio
 
-## Notes
+Open **Creator Studio** in the sidebar. Enter a niche/topic, then use **Research YouTube** for public search results or **Make a YouTube + Reels pack** for original hooks, short scripts, titles, captions, and hashtags. Ideas are suggestions—not promises of reach or virality. Instagram publishing/account analytics are not connected in this version; add official Meta OAuth/Graph API setup before enabling account access. Never share passwords or OTPs.
 
-- Chat and memories are stored in the current browser's local storage. Clearing browser data removes them.
-- Microphone input uses the browser Web Speech API; availability and language recognition vary by browser/device. Use a secure context (HTTPS) for deployed microphone access.
-- Financial answers are general information, not investment advice. Verify important outputs.
+Chat and memories stay in the current browser's local storage. Microphone input uses the browser Web Speech API; support varies by browser/device. Use HTTPS for deployed microphone access. Verify important AI outputs.
