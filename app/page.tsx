@@ -74,7 +74,7 @@ export default function Home() {
   }
 
   function onSubmit(event: FormEvent) {
-    event.preventEvent();
+    event.preventDefault();
   }
 
   return <main className="app-shell">
