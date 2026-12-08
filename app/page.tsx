@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Home() {
   const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([]);
@@ -8,7 +8,6 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [queued, setQueued] = useState<string[]>([]);
   const [notice, setNotice] = useState('');
-  const [listening, setListening] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -71,10 +70,6 @@ export default function Home() {
 
   function cancelResponse() {
     abortRef.current?.abort();
-  }
-
-  function onSubmit(event: FormEvent) {
-    event.preventDefault();
   }
 
   return <main className="app-shell">
